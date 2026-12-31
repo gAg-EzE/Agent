@@ -86,3 +86,17 @@ gcc -O2 Agents_sequentiel.c -o Agents_sequentiel -lm
 # Versions Parallèles MPI
 mpicc -O2 Agents_en_parallele_avec_mpi.c -o Agents_en_parallele_avec_mpi -lm
 mpicc -O2 Agents_en_parallele_avec_mpi_reproductible.c -o Agents_en_parallele_avec_mpi_reproductible -lm
+```
+
+### Exécution
+
+Chaque programme accepte deux arguments facultatifs : le nombre de pas de temps et le fichier de sortie.
+
+```bash
+./Agents_sequentiel 730 seq_out.csv
+mpirun -np 4 ./Agents_en_parallele_avec_mpi 730 mpi_out.csv
+mpirun -np 4 ./Agents_en_parallele_avec_mpi_reproductible 730 repro_out.csv
+
+# Graphiques de tous les CSV du dossier, dans plots/
+python3 plot_all.py
+```
